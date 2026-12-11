@@ -213,7 +213,9 @@ export default defineConfig(async ({ mode }): Promise<UserConfig> => {
     css: {
       modules: {
         localsConvention: 'camelCase',
-        generateScopedName: isProductionApp ? '[hash:base64:8]' : '[name]__[local]',
+        // Retro styles reach into module classes with `[class*="Name-module__local"]`, so the readable
+        // prefix has to survive the production build; the hash keeps the names unique across files
+        generateScopedName: isProductionApp ? '[name]__[local]__[hash:base64:5]' : '[name]__[local]',
       },
     },
     server: {
